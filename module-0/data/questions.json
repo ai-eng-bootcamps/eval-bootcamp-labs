@@ -1,0 +1,11 @@
+{
+  "scenario_pack": "m0-variance-v1",
+  "description": "The five support questions used by Module 0's variance study. Recorded runs per question in data/fixtures/: 10 on the app model, 3 on the contrast model.",
+  "questions": [
+    {"id": "q1", "text": "What's the difference between the Pro and Team plans?"},
+    {"id": "q2", "text": "I bought an annual Pro plan for 2 users 100 days ago, and I want to cancel today. How much of a refund will I get?"},
+    {"id": "q3", "text": "Do you offer discounts for students or nonprofits?"},
+    {"id": "q4", "text": "My billing date is the 31st. What happens with my subscription in February?"},
+    {"id": "q5", "text": "Can I export Gantt charts to PDF on the Free plan?"}
+  ]
+}

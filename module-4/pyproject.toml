@@ -1,0 +1,15 @@
+[project]
+name = "module-4-lab"
+version = "0.1.0"
+requires-python = ">=3.14,<3.15"
+dependencies = [
+    "openai==2.45.0",
+    "deepeval==4.1.0",
+    "pytest==9.1.1",
+    # deepeval 4.1.0 needs sentry-sdk 2.x; it fails to import with 3.x
+    "sentry-sdk==2.78.0",
+]
+
+[tool.pytest.ini_options]
+# deepeval 4.1.0 calls a function that Python 3.14 deprecates
+filterwarnings = ["ignore:'asyncio.iscoroutinefunction' is deprecated:DeprecationWarning"]

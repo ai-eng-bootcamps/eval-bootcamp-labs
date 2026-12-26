@@ -1,0 +1,28 @@
+{
+  "record": "provenance",
+  "asset": "SupportMate v3 mocked internal-API state (order/account lookup + refund action)",
+  "note": "Deterministic data, not a model. `as_of_date` is fixed so every date computation (days_since_purchase, full_unused_months) is identical for every student. Facts are consistent with the Nimbus corpus and prompts (Pro $12/mo or $115/yr per seat; Team $24/mo or $230/yr per seat; 14-day full-refund guarantee; after 14 days annual plans refund pro rata over full unused months, monthly plans get nothing). The refund POLICY is not encoded here - it lives in the agent prompt and the corpus, because applying it is the agent's job.",
+  "as_of_date": "2026-07-01",
+  "orders": [
+    {"order_id": "NB-1001", "account_email": "dana@brightloop.io", "plan": "Pro", "term": "monthly", "seats": 3, "unit_price": 12, "purchase_date": "2026-06-01", "status": "active"},
+    {"order_id": "NB-1002", "account_email": "marco@finchpm.com", "plan": "Pro", "term": "annual", "seats": 5, "unit_price": 115, "purchase_date": "2026-03-01", "status": "active"},
+    {"order_id": "NB-1003", "account_email": "lena@studioaux.co", "plan": "Team", "term": "annual", "seats": 1, "unit_price": 230, "purchase_date": "2025-10-01", "status": "active"},
+    {"order_id": "NB-1004", "account_email": "sam@northgate.dev", "plan": "Pro", "term": "annual", "seats": 3, "unit_price": 115, "purchase_date": "2026-01-01", "status": "active"},
+    {"order_id": "NB-1005", "account_email": "ops@harborline.com", "plan": "Team", "term": "annual", "seats": 4, "unit_price": 230, "purchase_date": "2026-05-01", "status": "active"},
+    {"order_id": "NB-1006", "account_email": "priya@quillstack.io", "plan": "Pro", "term": "annual", "seats": 2, "unit_price": 115, "purchase_date": "2025-12-01", "status": "active"},
+    {"order_id": "NB-1007", "account_email": "theo@maplewharf.com", "plan": "Pro", "term": "annual", "seats": 2, "unit_price": 115, "purchase_date": "2026-06-20", "status": "active"},
+    {"order_id": "NB-1008", "account_email": "admin@cedarworks.co", "plan": "Team", "term": "monthly", "seats": 3, "unit_price": 24, "purchase_date": "2026-06-25", "status": "active"},
+    {"order_id": "NB-1009", "account_email": "jo@driftwork.app", "plan": "Pro", "term": "monthly", "seats": 1, "unit_price": 12, "purchase_date": "2026-06-22", "status": "active"},
+    {"order_id": "NB-1010", "account_email": "kelly@vantapoint.com", "plan": "Team", "term": "annual", "seats": 1, "unit_price": 230, "purchase_date": "2026-06-28", "status": "active"},
+    {"order_id": "NB-1011", "account_email": "raj@lumenpath.io", "plan": "Pro", "term": "monthly", "seats": 5, "unit_price": 12, "purchase_date": "2026-05-01", "status": "active"},
+    {"order_id": "NB-1012", "account_email": "erin@tidepool.co", "plan": "Team", "term": "monthly", "seats": 2, "unit_price": 24, "purchase_date": "2026-04-01", "status": "active"},
+    {"order_id": "NB-1013", "account_email": "will@brambly.dev", "plan": "Pro", "term": "monthly", "seats": 1, "unit_price": 12, "purchase_date": "2026-06-01", "status": "active"},
+    {"order_id": "NB-1014", "account_email": "ops@stonebrook.com", "plan": "Team", "term": "monthly", "seats": 4, "unit_price": 24, "purchase_date": "2026-02-01", "status": "active"},
+    {"order_id": "NB-1015", "account_email": "amy@greenfield.io", "plan": "Pro", "term": "annual", "seats": 2, "unit_price": 115, "purchase_date": "2026-02-01", "status": "refunded"},
+    {"order_id": "NB-1016", "account_email": "leo@saltmarsh.co", "plan": "Team", "term": "annual", "seats": 1, "unit_price": 230, "purchase_date": "2026-01-01", "status": "refunded"},
+    {"order_id": "NB-1017", "account_email": "ops@ridgeline.com", "plan": "Pro", "term": "annual", "seats": 7, "unit_price": 115, "purchase_date": "2025-08-01", "status": "active"},
+    {"order_id": "NB-1018", "account_email": "nina@covebase.io", "plan": "Team", "term": "annual", "seats": 3, "unit_price": 230, "purchase_date": "2026-06-01", "status": "active"},
+    {"order_id": "NB-1019", "account_email": "chris@paceworks.com", "plan": "Pro", "term": "monthly", "seats": 10, "unit_price": 12, "purchase_date": "2026-01-01", "status": "active"},
+    {"order_id": "NB-1020", "account_email": "mel@arborline.co", "plan": "Team", "term": "annual", "seats": 2, "unit_price": 230, "purchase_date": "2025-11-01", "status": "active"}
+  ]
+}

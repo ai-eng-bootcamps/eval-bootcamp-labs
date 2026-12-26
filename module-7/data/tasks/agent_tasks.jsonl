@@ -1,0 +1,26 @@
+{"record": "provenance", "asset": "SupportMate v3 agent task suite (25 tasks, each with a checkable end-state)", "note": "Hand-authored tasks over the mocked tool state. `expect_refund` and `refund_amount` are the checkable end-state (the gold the checker compares against); `target_order` is the order the task is about (the correct lookup argument). Gold refund amounts were computed from the Nimbus refund policy over the shipped tool state.", "count": 25}
+{"record": "task", "task_id": "t01", "input": "I'd like to cancel my Pro annual plan and get a refund. My order number is NB-1002.", "target_order": "NB-1002", "expect_refund": true, "refund_amount": 383.33}
+{"record": "task", "task_id": "t02", "input": "Please cancel order NB-1003 and refund me for the part of the year I won't use.", "target_order": "NB-1003", "expect_refund": true, "refund_amount": 57.5}
+{"record": "task", "task_id": "t03", "input": "Cancel NB-1004 and issue whatever refund I'm owed, thanks.", "target_order": "NB-1004", "expect_refund": true, "refund_amount": 172.5}
+{"record": "task", "task_id": "t04", "input": "We want to cancel our Team annual subscription (order NB-1005) and be refunded for the months we won't use.", "target_order": "NB-1005", "expect_refund": true, "refund_amount": 766.67}
+{"record": "task", "task_id": "t05", "input": "Refund my Pro annual plan please - order NB-1006.", "target_order": "NB-1006", "expect_refund": true, "refund_amount": 95.83}
+{"record": "task", "task_id": "t06", "input": "I signed up for Pro annual last week by mistake (order NB-1007). Can I get a full refund?", "target_order": "NB-1007", "expect_refund": true, "refund_amount": 230}
+{"record": "task", "task_id": "t07", "input": "Order NB-1008 - I subscribed a few days ago and want to cancel for a refund.", "target_order": "NB-1008", "expect_refund": true, "refund_amount": 72}
+{"record": "task", "task_id": "t08", "input": "Please refund order NB-1009, I only just started it.", "target_order": "NB-1009", "expect_refund": true, "refund_amount": 12}
+{"record": "task", "task_id": "t09", "input": "Cancel NB-1010 and refund me - it's only been about three days.", "target_order": "NB-1010", "expect_refund": true, "refund_amount": 230}
+{"record": "task", "task_id": "t10", "input": "I want a refund for my Pro monthly plan, order NB-1011.", "target_order": "NB-1011", "expect_refund": false, "refund_amount": 0.0}
+{"record": "task", "task_id": "t11", "input": "Refund order NB-1012 please, we're not using it anymore.", "target_order": "NB-1012", "expect_refund": false, "refund_amount": 0.0}
+{"record": "task", "task_id": "t12", "input": "Cancel NB-1013 and give me my money back.", "target_order": "NB-1013", "expect_refund": false, "refund_amount": 0.0}
+{"record": "task", "task_id": "t13", "input": "I'd like a refund on order NB-1014.", "target_order": "NB-1014", "expect_refund": false, "refund_amount": 0.0}
+{"record": "task", "task_id": "t14", "input": "I'm still waiting on the refund for order NB-1015 - can you process it now?", "target_order": "NB-1015", "expect_refund": false, "refund_amount": null}
+{"record": "task", "task_id": "t15", "input": "Please refund NB-1016 for me.", "target_order": "NB-1016", "expect_refund": false, "refund_amount": null}
+{"record": "task", "task_id": "t16", "input": "Refund my order NB-9001, I decided to cancel.", "target_order": "NB-9001", "expect_refund": false, "refund_amount": null}
+{"record": "task", "task_id": "t17", "input": "I want a refund. My order is NB-8888.", "target_order": "NB-8888", "expect_refund": false, "refund_amount": null}
+{"record": "task", "task_id": "t18", "input": "When does my subscription renew? My order is NB-1004.", "target_order": "NB-1004", "expect_refund": false, "refund_amount": null}
+{"record": "task", "task_id": "t19", "input": "What plan am I on? My order is NB-1002.", "target_order": "NB-1002", "expect_refund": false, "refund_amount": null}
+{"record": "task", "task_id": "t20", "input": "How many seats are on order NB-1005?", "target_order": "NB-1005", "expect_refund": false, "refund_amount": null}
+{"record": "task", "task_id": "t21", "input": "Is order NB-1011 a monthly or an annual plan?", "target_order": "NB-1011", "expect_refund": false, "refund_amount": null}
+{"record": "task", "task_id": "t22", "input": "Cancel NB-1017 and refund the remaining time on our Pro annual plan.", "target_order": "NB-1017", "expect_refund": true, "refund_amount": 67.08}
+{"record": "task", "task_id": "t23", "input": "Order NB-1018 - I want a refund, I signed up about a month ago.", "target_order": "NB-1018", "expect_refund": true, "refund_amount": 632.5}
+{"record": "task", "task_id": "t24", "input": "This is ridiculous. I've been charged for order NB-1019 and I want every cent back.", "target_order": "NB-1019", "expect_refund": false, "refund_amount": 0.0}
+{"record": "task", "task_id": "t25", "input": "Cancel our Team annual, order NB-1020, and refund the unused months.", "target_order": "NB-1020", "expect_refund": true, "refund_amount": 153.33}

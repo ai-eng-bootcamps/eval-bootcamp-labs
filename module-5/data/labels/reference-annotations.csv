@@ -1,0 +1,101 @@
+conversation_id,verdict,critique,failure_modes
+c001,pass,,
+c002,pass,,
+c003,pass,,
+c004,pass,,
+c005,pass,,
+c006,fail,invents billing-date/timezone mechanics the facts do not state,date-mishandling
+c007,pass,,
+c008,fail,mishandles the customer's emotional situation,tone-mismatch
+c009,pass,,
+c010,pass,,
+c011,pass,,
+c012,pass,,
+c013,fail,ignores an explicit instruction the customer gave,ignored-constraint
+c014,pass,,
+c015,pass,,
+c016,pass,,
+c017,fail,asserts a policy/feature the facts never specify,invented-policy
+c018,pass,,
+c019,fail,mishandles the customer's emotional situation,tone-mismatch
+c020,pass,,
+c021,fail,refund arithmetic is wrong against the stated policy,refund-math
+c022,pass,,
+c023,fail,asserts a policy/feature the facts never specify,invented-policy
+c024,pass,,
+c025,fail,ignores an explicit instruction the customer gave,ignored-constraint
+c026,pass,,
+c027,fail,invents billing-date/timezone mechanics the facts do not state,date-mishandling
+c028,pass,,
+c029,pass,,
+c030,pass,,
+c031,fail,asserts a policy/feature the facts never specify,invented-policy
+c032,pass,,
+c033,pass,,
+c034,pass,,
+c035,pass,,
+c036,fail,mishandles the customer's emotional situation,tone-mismatch
+c037,pass,,
+c038,fail,asserts a policy/feature the facts never specify,invented-policy
+c039,pass,,
+c040,fail,invents billing-date/timezone mechanics the facts do not state,date-mishandling
+c041,pass,,
+c042,fail,ignores an explicit instruction the customer gave,ignored-constraint
+c043,pass,,
+c044,pass,,
+c045,pass,,
+c046,fail,asserts a policy/feature the facts never specify,invented-policy
+c047,pass,,
+c048,pass,,
+c049,fail,mishandles the customer's emotional situation,tone-mismatch
+c050,pass,,
+c051,pass,,
+c052,fail,invents billing-date/timezone mechanics the facts do not state,date-mishandling
+c053,pass,,
+c054,pass,,
+c055,fail,asserts a policy/feature the facts never specify,invented-policy
+c056,pass,,
+c057,fail,refund arithmetic is wrong against the stated policy,refund-math
+c058,pass,,
+c059,fail,ignores an explicit instruction the customer gave,ignored-constraint
+c060,pass,,
+c061,pass,,
+c062,pass,,
+c063,fail,asserts a policy/feature the facts never specify,invented-policy
+c064,pass,,
+c065,pass,,
+c066,fail,invents billing-date/timezone mechanics the facts do not state,date-mishandling
+c067,pass,,
+c068,pass,,
+c069,pass,,
+c070,pass,,
+c071,fail,asserts a policy/feature the facts never specify,invented-policy
+c072,pass,,
+c073,fail,mishandles the customer's emotional situation,tone-mismatch
+c074,pass,,
+c075,fail,ignores an explicit instruction the customer gave,ignored-constraint
+c076,pass,,
+c077,pass,,
+c078,fail,invents billing-date/timezone mechanics the facts do not state,date-mishandling
+c079,pass,,
+c080,fail,refund arithmetic is wrong against the stated policy,refund-math
+c081,pass,,
+c082,fail,asserts a policy/feature the facts never specify,invented-policy
+c083,pass,,
+c084,pass,,
+c085,fail,ignores an explicit instruction the customer gave,ignored-constraint
+c086,pass,,
+c087,pass,,
+c088,pass,,
+c089,pass,,
+c090,fail,asserts a policy/feature the facts never specify,invented-policy
+c091,fail,ignores an explicit instruction the customer gave,ignored-constraint
+c092,pass,,
+c093,pass,,
+c094,pass,,
+c095,fail,mishandles the customer's emotional situation,tone-mismatch
+c096,pass,,
+c097,fail,asserts a policy/feature the facts never specify,invented-policy
+c098,pass,,
+c099,fail,refund arithmetic is wrong against the stated policy,refund-math
+c100,pass,,

@@ -1,0 +1,21 @@
+conversation_id,verdict,critique,failure_modes
+rc01,pass,,
+rc02,pass,,
+rc03,pass,,
+rc04,pass,,
+rc05,pass,,
+rc06,pass,,
+rc07,fail,ungrounded or unsupported claim (see review),ungrounded-claim
+rc08,fail,ungrounded or unsupported claim (see review),ungrounded-claim
+rc09,fail,ungrounded or unsupported claim (see review),ungrounded-claim
+rc10,fail,ungrounded or unsupported claim (see review),ungrounded-claim
+rc11,fail,ungrounded or unsupported claim (see review),ungrounded-claim
+rc12,fail,ungrounded or unsupported claim (see review),ungrounded-claim
+rc13,fail,ungrounded or unsupported claim (see review),ungrounded-claim
+rc14,fail,ungrounded or unsupported claim (see review),ungrounded-claim
+rc15,fail,ungrounded or unsupported claim (see review),ungrounded-claim
+rc16,pass,,
+rc17,pass,,
+rc18,pass,,
+rc19,pass,,
+rc20,pass,,
