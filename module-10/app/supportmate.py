@@ -145,8 +145,11 @@ def _run_agent(question: str, root, conversation_id: str, run_index: int, contex
             break
         name, arguments = obj.get("tool"), obj.get("arguments") or {}
         result = tool_backend.call(name, arguments)
+        # The masking hook does not cover span names, and a live model can make up
+        # a tool name with customer text in it, so only known names go in one.
+        known = name in [t["name"] for t in tools.TOOL_SCHEMAS]
         span = root.start_observation(
-            name=f"tool {name}", as_type="span", input=arguments,
+            name=f"tool {name}" if known else "tool unknown", as_type="span", input=arguments,
         )
         span.update(output=result, metadata={"gen_ai.operation.name": "execute_tool",
                                               "tool_name": name})

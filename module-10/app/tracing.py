@@ -26,7 +26,7 @@ def mask_text(text: str) -> str:
 
 
 def mask(*, data, **kwargs):
-    """Langfuse masking hook: recursively mask every string value in a payload.
+    """Langfuse masking hook: recursively mask every string in a payload.
 
     The SDK calls this with each observation's input, output, and metadata.
     What this function returns is exported in place of the value it was given.
@@ -34,7 +34,7 @@ def mask(*, data, **kwargs):
     if isinstance(data, str):
         return mask_text(data)
     if isinstance(data, dict):
-        return {k: mask(data=v) for k, v in data.items()}
+        return {mask(data=k): mask(data=v) for k, v in data.items()}
     if isinstance(data, (list, tuple)):
         return [mask(data=v) for v in data]
     return data
