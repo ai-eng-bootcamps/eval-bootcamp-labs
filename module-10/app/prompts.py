@@ -2,7 +2,7 @@
 
 v1 is deliberately naive: a handful of product facts and a one-line
 instruction. No grounding rules, no abstention instruction, no scope limits.
-That is the point - this course spends twelve modules measuring what an app
+That is the point - this course spends eleven modules measuring what an app
 like this actually does.
 
 v2 (new in Module 4) is the candidate replacement: same facts, plus explicit
@@ -25,15 +25,15 @@ retrieved passages remain available for general help-center questions. The tool
 protocol is text-based (one JSON object per turn) so it runs identically through
 the replay server and a live endpoint.
 
-prod / cand-safe / cand-bad (new in Module 10) are the single-call prompts the
+prod / cand-safe / cand-bad (new in Module 9) are the single-call prompts the
 CI gate evaluates against the held-out split. `prod` is the deployed baseline
 (byte-identical to `v2`: the rules-hardened prompt). `cand-safe` is a benign
 rewording proposed in a PR - same rules, friendlier phrasing - that should clear
 the gate. `cand-bad` is a seeded-bad change that drops the grounding and
 refund-arithmetic discipline for "be maximally helpful, never hedge" - the same
-class of regression as Module 9's degraded deploy, and exactly what the gate
+class of regression as Module 8's degraded deploy, and exactly what the gate
 exists to block. Prompts are code: these live in git, version-controlled and
-reviewed; Module 10 also mirrors them into Langfuse prompt management with
+reviewed; Module 9 also mirrors them into Langfuse prompt management with
 labels, keeping git the source of truth.
 """
 

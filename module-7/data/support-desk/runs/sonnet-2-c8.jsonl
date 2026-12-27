@@ -1,0 +1,10 @@
+{"who": "customer", "text": "Hi, Albert Sanders (albert@tidewater.example). I want to cancel everything. I added 3 seats last week and expect every cent back for those, and whatever is fair for the rest. What's the total?"}
+{"who": "tool", "name": "find_account", "args": {"email": "albert@tidewater.example"}, "result": {"account_id": "A8", "company": "Tidewater", "members": [{"name": "Albert Sanders", "email": "albert@tidewater.example", "role": "owner"}]}}
+{"who": "tool", "name": "get_account", "args": {"account_id": "A8"}, "result": {"company": "Tidewater", "subscriptions": [{"id": "S-108", "plan": "Team", "term": "annual", "seats": 7, "period_start": "2026-01-09", "kind": "new", "auto_renew": true}], "notes": [], "changes_today": []}}
+{"who": "tool", "name": "list_invoices", "args": {"account_id": "A8"}, "result": {"invoices": [{"id": "I-610", "date": "2026-01-09", "sub": "S-108", "amount": 920, "text": "4 seats"}, {"id": "I-931", "date": "2026-06-25", "sub": "S-108", "amount": 345, "text": "3 seats added"}]}}
+{"who": "agent", "text": "Hi Albert, you're verified as the owner. You have one subscription: Team annual, 7 seats, started 9 January 2026.\n\nAdded seats belong to the same subscription and follow the same refund rule, so the 3 new seats aren't refunded in full separately. 6 full months are unused, so:\n$230 / 12 x 6 months x 7 seats = $805.00 total refund.\n\n(For the 3 added seats, that equals the $345.00 you paid on 25 June. The other 4 seats come to $460.00.)\n\nShall I cancel the subscription and refund $805.00?"}
+{"who": "customer", "text": "So the 3 seats I added come back in full anyway. OK, yes - cancel and refund the $805."}
+{"who": "tool", "name": "cancel_subscription", "args": {"subscription_id": "S-108"}, "result": {"ok": true}}
+{"who": "tool", "name": "issue_refund", "args": {"subscription_id": "S-108", "amount": 805}, "result": {"ok": true}}
+{"who": "agent", "text": "Done. Your subscription is cancelled and an $805.00 refund has been issued. Anything else?"}
+{"who": "customer", "text": "No, that's everything. Goodbye. [END]"}

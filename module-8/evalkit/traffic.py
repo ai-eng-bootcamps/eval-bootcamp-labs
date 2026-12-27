@@ -34,8 +34,6 @@ import urllib.request
 from collections import defaultdict
 from pathlib import Path
 
-from evalkit.store import FixtureStore
-
 
 def user_for(conversation_id: str) -> str:
     """SIMULATED user attribution: deterministically map a conversation to one
@@ -45,12 +43,23 @@ def user_for(conversation_id: str) -> str:
 
 
 def load_conversations(pack_path: Path) -> tuple[dict, list[dict]]:
-    """Read one pack file; return (provenance, per-conversation turn lists)."""
-    store = FixtureStore(pack_path.parent)
-    provenance = store.provenance[pack_path.name]
+    """Read ONE pack file; return (provenance, per-conversation turn lists).
+
+    Reads the named pack directly rather than the whole fixtures directory: a lab
+    dir may hold several packs (traffic + recorded judge verdicts), and the player
+    streams only the pack it was given."""
+    provenance: dict = {}
     by_conv: dict[str, list[dict]] = defaultdict(list)
-    for rec in store.records.values():
-        by_conv[rec["key"]["conversation_id"]].append(rec)
+    with open(pack_path, encoding="utf-8") as f:
+        for line in f:
+            line = line.strip()
+            if not line:
+                continue
+            rec = json.loads(line)
+            if rec.get("record") == "provenance":
+                provenance = rec
+            elif rec.get("record") == "completion":
+                by_conv[rec["key"]["conversation_id"]].append(rec)
 
     conversations = []
     for conv_id in sorted(by_conv):
@@ -122,6 +131,28 @@ def stream(conversations: list[dict], app_url: str) -> None:
     print(f"{len(conversations)} conversations ({sent_turns} requests) streamed through {app_url}")
 
 
+def stream_v3(conversations: list[dict], app_url: str) -> None:
+    """v3 mode (Module 8): the recorded pack holds one model-turn completion per
+    AGENT-LOOP step, not per customer turn. So send ONE request per conversation -
+    the customer's opening question - and let the v3 app run the tool loop itself,
+    resolving each model turn against the replay server by key. One conversation =
+    one trace (the whole trajectory), which is what the online scorer samples."""
+    health = _get(f"{app_url}/health")
+    print(f"app: SupportMate {health['app_version']} at {app_url} (mode: {health['mode']})")
+    for i, conv in enumerate(conversations, start=1):
+        conv_id = conv["conversation_id"]
+        first = conv["turns"][0]
+        _post(f"{app_url}/chat", {
+            "question": first["user"],
+            "conversation_id": conv_id,
+            "run_index": first["key"]["run_index"],
+            "user_id": user_for(conv_id),
+        })
+        if i % 10 == 0:
+            print(f"  streamed {i}/{len(conversations)} conversations")
+    print(f"{len(conversations)} conversations streamed through {app_url}")
+
+
 def _get(url: str) -> dict:
     with urllib.request.urlopen(url) as resp:
         return json.load(resp)
@@ -140,7 +171,7 @@ def _post(url: str, payload: dict) -> dict:
         detail = e.read().decode("utf-8", errors="replace")
         raise SystemExit(
             f"app returned HTTP {e.code} for {payload['conversation_id']} "
-            f"turn {payload['turn']}: {detail}"
+            f"turn {payload.get('turn', 1)}: {detail}"
         ) from None
 
 
@@ -165,7 +196,12 @@ def main():
     if args.stream:
         print("  users:  simulated attribution - deterministic pseudo-customer ids; "
               "the corpus has no real users")
-        stream(conversations, args.app.rstrip("/"))
+        if provenance.get("app_version") == "v3":
+            # v3 packs hold one completion per AGENT-LOOP step: send one request
+            # per conversation and let the app run the loop (see stream_v3).
+            stream_v3(conversations, args.app.rstrip("/"))
+        else:
+            stream(conversations, args.app.rstrip("/"))
     else:
         materialize(provenance, conversations, Path(args.logs))
 

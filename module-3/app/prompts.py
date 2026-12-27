@@ -2,7 +2,7 @@
 
 v1 is deliberately naive: a handful of product facts and a one-line
 instruction. No grounding rules, no abstention instruction, no scope limits.
-That is the point - this course spends twelve modules measuring what an app
+That is the point - this course spends eleven modules measuring what an app
 like this actually does.
 """
 

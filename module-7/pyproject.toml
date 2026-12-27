@@ -3,9 +3,14 @@ name = "module-7-lab"
 version = "0.1.0"
 requires-python = ">=3.14,<3.15"
 dependencies = [
-    "numpy==2.4.1",
+    # only the optional Step 6 uses it
     "openai==2.45.0",
-    "langfuse==4.14.0",
-    "fastapi==0.139.0",
-    "uvicorn==0.51.0",
+]
+
+[dependency-groups]
+# only the optional Step 7 uses these; "uv sync" does not install them
+inspect = [
+    "inspect-ai==0.3.248",
+    # inspect-ai 0.3.248 needs agent-client-protocol 0.x; it fails to import with 1.x
+    "agent-client-protocol==0.12.1",
 ]

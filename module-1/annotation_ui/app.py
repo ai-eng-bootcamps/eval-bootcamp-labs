@@ -3,7 +3,7 @@ conversations - pass/fail verdict + a one-sentence critique + failure-mode
 tags, captured PER CONVERSATION.
 
 It reads the JSONL log files written by the traffic player and maintains
-annotations.csv. Modules 9 and 11 reuse this UI for their review passes.
+annotations.csv. Modules 8 and 10 reuse this UI for their review passes.
 
 THE CSV SCHEMA IS A COURSE CONTRACT - DO NOT CHANGE IT.
 Module 5's judge-calibration lab reads this schema as per-criterion human

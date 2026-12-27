@@ -132,7 +132,7 @@ def stream(conversations: list[dict], app_url: str) -> None:
 
 
 def stream_v3(conversations: list[dict], app_url: str) -> None:
-    """v3 mode (Module 9): the recorded pack holds one model-turn completion per
+    """v3 mode (Module 8): the recorded pack holds one model-turn completion per
     AGENT-LOOP step, not per customer turn. So send ONE request per conversation -
     the customer's opening question - and let the v3 app run the tool loop itself,
     resolving each model turn against the replay server by key. One conversation =

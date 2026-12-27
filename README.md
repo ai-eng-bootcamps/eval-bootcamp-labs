@@ -24,11 +24,10 @@ Start in `module-0/`. Each module's lab works in that module's folder.
 | [`module-4/`](module-4/) | Code Graders: Assertions That Still Work |
 | [`module-5/`](module-5/) | LLM-as-Judge: Building Evaluators You Can Actually Trust |
 | [`module-6/`](module-6/) | Evaluating RAG: Find the Broken Component |
-| [`module-7/`](module-7/) | Evaluating Agents I: Trajectories, Tools, and Outcomes |
-| [`module-8/`](module-8/) | Evaluating Agents II: Reliability, pass^k, and Benchmarks Worth Trusting |
-| [`module-9/`](module-9/) | Production Observability: Online Evals, Guardrails, and Humans in the Loop |
-| [`module-10/`](module-10/) | Shipping Changes Safely: CI Gates, Canaries, and A/B Tests |
-| [`module-11/`](module-11/) | Capstone: The Self-Improving Loop |
+| [`module-7/`](module-7/) | Can You Trust Your Agent? |
+| [`module-8/`](module-8/) | Production Observability: Online Evals, Guardrails, and Humans in the Loop |
+| [`module-9/`](module-9/) | Shipping Changes Safely: CI Gates, Canaries, and A/B Tests |
+| [`module-10/`](module-10/) | Capstone: The Self-Improving Loop |
 
 ## Updating
 

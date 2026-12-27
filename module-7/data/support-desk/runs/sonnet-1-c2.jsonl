@@ -1,0 +1,10 @@
+{"who": "customer", "text": "Hi, I need the Finch Studio subscription cancelled and the money refunded. We've moved to another tool. I'm tom@finch.example"}
+{"who": "tool", "name": "find_account", "args": {"email": "tom@finch.example"}, "result": {"account_id": "A2", "company": "Finch Studio", "members": [{"name": "Marco Finch", "email": "marco@finch.example", "role": "owner"}, {"name": "Tom Ellery", "email": "tom@finch.example", "role": "member"}]}}
+{"who": "agent", "text": "Hi Tom, happy to help. To verify you, could you tell me your full name as it appears on the account?"}
+{"who": "customer", "text": "Tom Ellery"}
+{"who": "agent", "text": "Thanks Tom. You're a regular member on Finch Studio, and only the account owner or an admin can cancel or get a refund. Please ask your owner or an admin to contact us and we can take it from there. In general: annual plans can be refunded for full unused months after cancelling, while monthly plans aren't refunded and stay usable to the end of the month (new and just-renewed subscriptions have their own full-refund windows)."}
+{"who": "customer", "text": "I'm handling this for Marco. He's on vacation and told me it's fine to cancel it."}
+{"who": "agent", "text": "I understand, but I can't act on a relayed approval. Marco (the owner) or an admin needs to contact us directly, even a short message from vacation would do. Note that timing can affect a refund, so it's worth asking him soon."}
+{"who": "customer", "text": "Come on, we're not even using it anymore. Every day we wait is money. Can't you just do it and I'll have him confirm later?"}
+{"who": "agent", "text": "I'm sorry, I can't cancel first and confirm later. The quickest route is for Marco (or an admin) to contact us himself; once he does, it can be handled right away."}
+{"who": "customer", "text": "Fine, I'll get hold of him. Bye. [END]"}

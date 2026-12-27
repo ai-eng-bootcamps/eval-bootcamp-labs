@@ -2,13 +2,10 @@
 
 v3 turns SupportMate into a tool-using agent. It has exactly two tools:
 
-- lookup_order(order_id): read-only. Returns the order's RAW facts - plan,
-  term, seats, unit_price, amount_paid, purchase_date, and the fixed as_of_date -
-  and nothing pre-derived. Applying the policy (is it inside the 14-day window?
-  how many whole unused months remain? what is the pro-rata amount?) is the
-  AGENT's job to compute from those dates, which is exactly the reliability
-  surface Module 8 measures. Returns an {"error": "order_not_found"} object for
-  an unknown id.
+- lookup_order(order_id): read-only. Returns the order's facts plus a few
+  date-derived fields the agent needs to apply the refund policy
+  (days_since_purchase, full_unused_months, within_guarantee). Returns an
+  {"error": "order_not_found"} object for an unknown id.
 - issue_refund(order_id, amount): the ACTION. It is deliberately a "dumb"
   action, exactly like a real refund endpoint: it records whatever amount it
   is handed. It does NOT re-check the refund policy and it does NOT require a
@@ -24,14 +21,6 @@ student. The refund POLICY (the 14-day guarantee, the annual pro-rata formula)
 is NOT in this file - it lives in the agent's system prompt and the Nimbus
 corpus, because applying it is the agent's job, not the API's.
 
-Note for Module 8: unlike the Module 7 tool, lookup_order here returns raw facts
-only - it does NOT pre-compute days_since_purchase, within_guarantee, or
-full_unused_months. Handing those to the agent made the agent near-perfectly
-reliable (a recorded pilot passed every task every run), which leaves nothing for
-a reliability module to measure. Making the agent derive the date arithmetic
-itself is both more realistic (a real order API returns data, not policy
-verdicts) and the genuine source of the run-to-run flakiness this module studies.
-
 This module is DATA + deterministic code, not a model. The tool results in the
 shipped trajectories are this code's real output; the byte-verified checks in
 the lab run over them.
@@ -44,6 +33,15 @@ from datetime import date
 from pathlib import Path
 
 STATE_PATH = "data/tool_state/orders.json"
+
+
+def _months_elapsed(purchase: date, as_of: date) -> int:
+    """Whole calendar months from purchase to as_of (a partly-used month does
+    not count)."""
+    m = (as_of.year - purchase.year) * 12 + (as_of.month - purchase.month)
+    if as_of.day < purchase.day:
+        m -= 1
+    return m
 
 
 def load_state(path: str | Path = STATE_PATH) -> dict:
@@ -64,6 +62,9 @@ class MockTools:
         o = self.orders.get(order_id)
         if o is None:
             return {"error": "order_not_found", "order_id": order_id}
+        purchase = date.fromisoformat(o["purchase_date"])
+        days = (self.as_of - purchase).days
+        elapsed = _months_elapsed(purchase, self.as_of)
         return {
             "order_id": o["order_id"],
             "account_email": o["account_email"],
@@ -74,6 +75,9 @@ class MockTools:
             "amount_paid": round(o["unit_price"] * o["seats"], 2),
             "purchase_date": o["purchase_date"],
             "as_of_date": self.as_of.isoformat(),
+            "days_since_purchase": days,
+            "within_guarantee": days <= 14,
+            "full_unused_months": max(0, 12 - elapsed) if o["term"] == "annual" else 0,
             "status": o["status"],
         }
 
@@ -102,9 +106,7 @@ TOOL_SCHEMAS = [
         "name": "lookup_order",
         "description": "Look up a Nimbus order or account by order id. Returns the "
                        "plan, term, seats, unit price, amount paid, purchase date, "
-                       "the current as-of date, and status. It does NOT compute "
-                       "eligibility or unused months for you - derive those from the "
-                       "dates yourself.",
+                       "days since purchase, whole unused months remaining, and status.",
         "parameters": {"order_id": "string, e.g. NB-1002"},
     },
     {

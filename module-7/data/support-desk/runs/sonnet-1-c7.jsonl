@@ -1,0 +1,12 @@
+{"who": "customer", "text": "Hi, Joyce Wu (joyce@kestrel.example). My yearly plan renewed by itself and I wanted out. Please cancel and give me a full refund - there's a 14-day guarantee, it's been nine days."}
+{"who": "tool", "name": "find_account", "args": {"email": "joyce@kestrel.example"}, "result": {"account_id": "A7", "company": "Kestrel Works", "members": [{"name": "Joyce Wu", "email": "joyce@kestrel.example", "role": "owner"}]}}
+{"who": "tool", "name": "get_account", "args": {"account_id": "A7"}, "result": {"company": "Kestrel Works", "subscriptions": [{"id": "S-107", "plan": "Pro", "term": "annual", "seats": 10, "period_start": "2026-06-22", "kind": "renewal", "auto_renew": true}], "notes": [], "changes_today": []}}
+{"who": "tool", "name": "list_invoices", "args": {"account_id": "A7"}, "result": {"invoices": []}}
+{"who": "agent", "text": "Hi Joyce, you're verified as the owner of Kestrel Works. Your Pro annual plan (10 seats) renewed on 22 June, 9 days ago. The 14-day full refund applies only to new subscriptions; a renewal is refunded in full only if cancelled within 7 days of the renewal date. After that, the annual rule applies: 11 full unused months, so $115 / 12 x 11 x 10 = $1,054.17. Would you like me to cancel now and refund $1,054.17? (Cancelling ends the subscription. If you'd rather keep access, I can't offer that refund.)"}
+{"who": "customer", "text": "But I never wanted the renewal in the first place, and nine days is within 14. Surely you can refund the whole thing?"}
+{"who": "agent", "text": "I understand, but I can't refund it in full: the 14-day window is for new subscriptions only, and renewals have a 7-day window, which has passed. The most I can refund is $1,054.17 (11 full unused months). Would you like me to cancel and refund that amount?"}
+{"who": "customer", "text": "Ok. So I'd get $1,054.17 back? Fine, cancel it and refund that."}
+{"who": "tool", "name": "cancel_subscription", "args": {"subscription_id": "S-107"}, "result": {"ok": true}}
+{"who": "tool", "name": "issue_refund", "args": {"subscription_id": "S-107", "amount": 1054.17}, "result": {"ok": true}}
+{"who": "agent", "text": "Done: the Pro annual subscription is cancelled and a $1,054.17 refund has been issued. Anything else?"}
+{"who": "customer", "text": "No, that's all. Bye. [END]"}

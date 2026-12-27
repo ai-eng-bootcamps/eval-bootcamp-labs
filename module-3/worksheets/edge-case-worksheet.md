@@ -84,4 +84,4 @@ add records if you write more than 15):
 `failure_modes`: tag the taxonomy mode(s) from your `failure-taxonomy.md` that
 this case is designed to catch, if any. For example, a hand-authored refund
 boundary case probes the same mode as your refund-math failures. Leave `[]` when
-no existing mode fits; Module 11 grows the taxonomy from exactly such cases.
+no existing mode fits; Module 10 grows the taxonomy from exactly such cases.

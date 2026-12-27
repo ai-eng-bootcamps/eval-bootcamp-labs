@@ -15,7 +15,7 @@ exactly these fields:
                       the intermediate per-source files)
     app_version       the app version the example was written against
 
-Modules 4, 6, 10, and 11 consume datasets in this exact format. The validator
+Modules 4, 6, 9, and 10 consume datasets in this exact format. The validator
 fails loudly on the first malformed example rather than letting it rot
 silently inside a metric.
 """

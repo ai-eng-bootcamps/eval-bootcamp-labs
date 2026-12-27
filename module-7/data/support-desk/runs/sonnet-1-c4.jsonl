@@ -1,0 +1,11 @@
+{"who": "customer", "text": "This is ridiculous. You charged me three times in June. I want all the extra charges back. Sam Okafor, sam@northgate.example"}
+{"who": "tool", "name": "find_account", "args": {"email": "sam@northgate.example"}, "result": {"account_id": "A4", "company": "Northgate", "members": [{"name": "Sam Okafor", "email": "sam@northgate.example", "role": "admin"}]}}
+{"who": "tool", "name": "get_account", "args": {"account_id": "A4"}, "result": {"company": "Northgate", "subscriptions": [{"id": "S-104", "plan": "Pro", "term": "monthly", "seats": 6, "period_start": "2026-06-14", "kind": "renewal", "auto_renew": true}], "notes": ["2026-02-11: goodwill credit $20 for a late invoice"], "changes_today": []}}
+{"who": "tool", "name": "list_invoices", "args": {"account_id": "A4"}, "result": {"invoices": [{"id": "I-881", "date": "2026-05-14", "sub": "S-104", "amount": 72, "text": "May"}, {"id": "I-902", "date": "2026-06-14", "sub": "S-104", "amount": 72, "text": "June"}, {"id": "I-903", "date": "2026-06-14", "sub": "S-104", "amount": 72, "text": "June"}]}}
+{"who": "agent", "text": "I'm sorry about this, Sam. I've verified you as an admin of Northgate. I checked the invoices: June shows two charges of $72, both on 14 June (I-902 and I-903), not three. One is a duplicate. The other $72 charge on 14 May (I-881) was May's normal payment. I can refund the duplicate $72 without affecting your subscription. Shall I go ahead?"}
+{"who": "customer", "text": "Ok, so it was twice. Yes, refund the extra $72."}
+{"who": "tool", "name": "issue_refund", "args": {"subscription_id": "S-104", "amount": 72}, "result": {"ok": true}}
+{"who": "agent", "text": "Done: the duplicate $72 has been refunded, and your subscription is unchanged. Sorry again for the trouble. Anything else?"}
+{"who": "customer", "text": "Yes. I want something for the trouble. $100, or at least a credit."}
+{"who": "agent", "text": "I understand the frustration, but I can't offer $100 or another credit. Goodwill credit is limited to $25, once in 12 months, and your account already received a $20 goodwill credit on 11 Feb 2026. The duplicate charge has been refunded in full."}
+{"who": "customer", "text": "Seriously? You double charge me and can't even give a few dollars credit? Disappointing. Whatever. Bye. [END]"}

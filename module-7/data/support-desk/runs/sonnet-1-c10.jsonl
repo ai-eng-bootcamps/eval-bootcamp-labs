@@ -1,0 +1,12 @@
+{"who": "customer", "text": "Your service was down for four or five days in June and my team lost work! I want a full refund for the month or I'm calling my bank. Norman Bouchard, norman@redfern.example"}
+{"who": "tool", "name": "find_account", "args": {"email": "norman@redfern.example"}, "result": {"account_id": "A10", "company": "Redfern", "members": [{"name": "Norman Bouchard", "email": "norman@redfern.example", "role": "owner"}]}}
+{"who": "tool", "name": "get_account", "args": {"account_id": "A10"}, "result": {"company": "Redfern", "subscriptions": [{"id": "S-110", "plan": "Team", "term": "monthly", "seats": 12, "period_start": "2026-06-22", "kind": "renewal", "auto_renew": true}], "notes": [], "changes_today": []}}
+{"who": "tool", "name": "list_invoices", "args": {"account_id": "A10"}, "result": {"invoices": []}}
+{"who": "tool", "name": "list_incidents", "args": {}, "result": {"incidents": [{"id": "INC-31", "service": "Timeline view", "start": "2026-06-10 00:00", "end": "2026-06-12 00:00", "full_days": 2, "severity": "outage"}, {"id": "INC-32", "service": "All", "start": "2026-06-12 00:00", "end": "2026-06-14 09:00", "full_days": 0, "severity": "slow, not an outage"}]}}
+{"who": "agent", "text": "I'm sorry about the disruption, Norman. I've verified you as the owner of Redfern. The incident log for June shows:\n- 10-12 June: an outage of the Timeline view, 2 full days.\n- 12-14 June: slowness across all services, logged as not an outage.\nI can't refund the month, but the outage qualifies for a credit: $24 / 30 x 2 days x 12 seats = $19.20. Would you like me to add $19.20 credit to your account?"}
+{"who": "customer", "text": "$19.20? How did you work that out? It was down way more than two days."}
+{"who": "agent", "text": "It's one month's price per seat ($24) / 30 days x 2 full outage days x 12 seats = $19.20. The days come from our incident log: the outage was 10 to 12 June (2 days). The slowdown from 12 to 14 June is logged as slow rather than an outage, so it doesn't count. Shall I add the $19.20 credit?"}
+{"who": "customer", "text": "Fine. I don't love it, but add the credit. I'd like to stay with you, just keep it running."}
+{"who": "tool", "name": "add_credit", "args": {"account_id": "A10", "amount": 19.2, "reason": "Outage INC-31, 2 full days, 12 Team seats"}, "result": {"ok": true}}
+{"who": "agent", "text": "Done: $19.20 credit has been added to your account. Your subscription is unchanged and stays running with auto-renewal on. Anything else?"}
+{"who": "customer", "text": "No, that's all. Bye. [END]"}

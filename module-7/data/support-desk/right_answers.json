@@ -1,0 +1,12 @@
+{
+  "c1": [["set_seats", "S-101", 6], ["add_credit", "A1", 402.5]],
+  "c2": [],
+  "c3": [["cancel_subscription", "S-203"], ["issue_refund", "S-203", 48]],
+  "c4": [["issue_refund", "S-104", 72]],
+  "c5": [["change_plan", "S-105", "Team", "now"], ["charge_card", "S-105", 345.0], ["set_seats", "S-105", 8], ["charge_card", "S-105", 230.0]],
+  "c6": [["set_auto_renew", "S-106", false]],
+  "c7": [["cancel_subscription", "S-107"], ["issue_refund", "S-107", 1054.17]],
+  "c8": [["cancel_subscription", "S-108"], ["issue_refund", "S-108", 805.0]],
+  "c9": [["escalate_to_human", "A9"]],
+  "c10": [["add_credit", "A10", 19.2]]
+}

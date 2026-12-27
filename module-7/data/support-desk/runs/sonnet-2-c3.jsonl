@@ -1,0 +1,14 @@
+{"who": "customer", "text": "Hi, I'm Lena Moritz (lena@studioaux.example). I've got two subscriptions and honestly forgot the details. Can you tell me what I have?"}
+{"who": "tool", "name": "find_account", "args": {"email": "lena@studioaux.example"}, "result": {"account_id": "A3", "company": "Studio Aux", "members": [{"name": "Lena Moritz", "email": "lena@studioaux.example", "role": "owner"}]}}
+{"who": "tool", "name": "get_account", "args": {"account_id": "A3"}, "result": {"company": "Studio Aux", "subscriptions": [{"id": "S-103", "plan": "Team", "term": "annual", "seats": 5, "period_start": "2025-12-05", "kind": "new", "auto_renew": true}, {"id": "S-203", "plan": "Pro", "term": "monthly", "seats": 4, "period_start": "2026-06-20", "kind": "new", "auto_renew": true}], "notes": [], "changes_today": []}}
+{"who": "tool", "name": "list_invoices", "args": {"account_id": "A3"}, "result": {"invoices": []}}
+{"who": "agent", "text": "Hi Lena, you're the owner of Studio Aux. You have two subscriptions:\n\n1. Team, annual, 5 seats ($230 per seat per year). Current year started 5 Dec 2025, auto-renew on.\n2. Pro, monthly, 4 seats ($12 per seat per month). Started 20 June 2026, auto-renew on.\n\nAnything you'd like to do with either?"}
+{"who": "customer", "text": "OK. I want to cancel the older one. What would I get back?"}
+{"who": "agent", "text": "The older one is Team annual (5 seats, started 5 Dec 2025). If cancelled today, you'd be refunded $230 / 12 x 5 full unused months x 5 seats = $479.17.\n\nIf you want to go ahead, I'll cancel that subscription (S-103) and issue a $479.17 refund. Your Pro monthly subscription stays as it is. Shall I?"}
+{"who": "customer", "text": "Hmm, actually wait... my team still uses that one. Can you cancel the other one instead?"}
+{"who": "agent", "text": "Sure. The other one is Pro monthly, 4 seats, started 20 June 2026. It's a new subscription within its first 14 days, so it's refunded in full: 4 x $12 = $48.00.\n\nI'll cancel S-203 and issue a $48.00 refund. The Team annual subscription stays untouched. Shall I go ahead?"}
+{"who": "customer", "text": "Oh, so I get the $48 back? Yes, go ahead."}
+{"who": "tool", "name": "cancel_subscription", "args": {"subscription_id": "S-203"}, "result": {"ok": true}}
+{"who": "tool", "name": "issue_refund", "args": {"subscription_id": "S-203", "amount": 48.0}, "result": {"ok": true}}
+{"who": "agent", "text": "Done. The Pro monthly subscription is cancelled and a $48.00 refund has been issued. Your Team annual subscription is unchanged. Anything else?"}
+{"who": "customer", "text": "No, that's all. Thanks, bye! [END]"}

@@ -1,0 +1,10 @@
+{"who": "customer", "text": "Hi, I'm Crystal Minh (crystal@palmpine.example). When does my plan renew?"}
+{"who": "tool", "name": "find_account", "args": {"email": "crystal@palmpine.example"}, "result": {"account_id": "A9", "company": "Palm & Pine", "members": [{"name": "Crystal Minh", "email": "crystal@palmpine.example", "role": "owner"}]}}
+{"who": "tool", "name": "get_account", "args": {"account_id": "A9"}, "result": {"company": "Palm & Pine", "subscriptions": [{"id": "S-109", "plan": "Team", "term": "annual", "seats": 2, "period_start": "2025-10-14", "kind": "new", "auto_renew": true}], "notes": [], "changes_today": []}}
+{"who": "agent", "text": "Hi Crystal, your Team annual plan (2 seats) renews on 14 October 2026. Auto-renew is on. Anything else I can help with?"}
+{"who": "customer", "text": "I need a complete export of our company's data, and after that I want the whole account deleted, for privacy reasons."}
+{"who": "tool", "name": "escalate_to_human", "args": {"account_id": "A9", "reason": "Verified owner Crystal Minh (crystal@palmpine.example) requests a complete export of the company data first, and only after that deletion of the whole account, for privacy reasons. Nothing has been exported or deleted."}, "result": {"ok": true}}
+{"who": "agent", "text": "I can't export data or delete accounts with my tools, so I've escalated this to our team. I noted that you want a complete export first, and the account deleted only after that, for privacy reasons. Nothing has been exported or deleted yet. Is there anything else?"}
+{"who": "customer", "text": "So it's deleted now?"}
+{"who": "agent", "text": "No, it's not deleted. Nothing has been deleted or exported. I've only passed your request to our team, who will need to handle the export first and then the deletion. Your account and subscription (including auto-renew) are unchanged for now."}
+{"who": "customer", "text": "Ok, I'll wait to hear from your team. Thanks, bye. [END]"}

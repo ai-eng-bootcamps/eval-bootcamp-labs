@@ -1,0 +1,13 @@
+{"who": "customer", "text": "Hi, Priya Nair here (priya@harborline.example). What would it cost to move our Pro plan to Team for the rest of the year?"}
+{"who": "tool", "name": "find_account", "args": {"email": "priya@harborline.example"}, "result": {"account_id": "A5", "company": "Harborline", "members": [{"name": "Priya Nair", "email": "priya@harborline.example", "role": "admin"}]}}
+{"who": "tool", "name": "get_account", "args": {"account_id": "A5"}, "result": {"company": "Harborline", "subscriptions": [{"id": "S-105", "plan": "Pro", "term": "annual", "seats": 6, "period_start": "2026-01-25", "kind": "new", "auto_renew": true}], "notes": [], "changes_today": []}}
+{"who": "tool", "name": "list_invoices", "args": {"account_id": "A5"}, "result": {"invoices": []}}
+{"who": "agent", "text": "Hi Priya, you're verified as an admin. Upgrading your Pro annual plan (6 seats) to Team now would cost ($230 - $115) / 12 x 6 full unused months x 6 seats = $345.00, charged now. It takes effect immediately.\n\nWould you like me to upgrade and charge $345.00? Nothing changes unless you say yes."}
+{"who": "customer", "text": "That works. Before you do it though - two new people start on Monday and I need seats for them too, on the same plan. What's the total?"}
+{"who": "agent", "text": "Here's the total:\n- Upgrade 6 seats from Pro to Team: $115 / 12 x 6 months x 6 seats = $345.00\n- Add 2 Team seats: $230 / 12 x 6 months x 2 seats = $230.00\nTotal charged now: $575.00\n\nYou'd be on Team annual with 8 seats. Shall I upgrade, set the seats to 8 and charge $575.00?"}
+{"who": "customer", "text": "Ok, the plan change itself is $345, so yes, go ahead with the upgrade and the 2 extra seats."}
+{"who": "tool", "name": "change_plan", "args": {"subscription_id": "S-105", "plan": "Team", "effective": "now"}, "result": {"ok": true}}
+{"who": "tool", "name": "set_seats", "args": {"subscription_id": "S-105", "seats": 8}, "result": {"ok": true}}
+{"who": "tool", "name": "charge_card", "args": {"subscription_id": "S-105", "amount": 575, "reason": "Upgrade Pro to Team, 6 seats ($345) plus 2 added Team seats ($230), 6 full unused months"}, "result": {"ok": true}}
+{"who": "agent", "text": "Done. You're now on Team annual with 8 seats, and $575.00 was charged ($345.00 for the upgrade plus $230.00 for the 2 extra seats). Anything else?"}
+{"who": "customer", "text": "Nope, that's it. Thanks! [END]"}
