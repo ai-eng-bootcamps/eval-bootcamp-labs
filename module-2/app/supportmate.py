@@ -9,10 +9,10 @@ wiring it into traces is exactly what this module's lab builds.
 
 The model is reached through an OpenAI-compatible endpoint chosen by
 EVALKIT_MODE (see evalkit.modes): the evalkit replay server (default), a
-local Ollama server, or any OpenAI-compatible API. Every request carries
-explicit fixture-key metadata (prompt/app version, conversation_id, turn,
-run_index) in the extra "evalkit" field; the replay server resolves
-recordings by that key, and real endpoints simply ignore the extra field.
+Gemini model, a local Ollama server, or any OpenAI-compatible API. In replay
+mode every request carries explicit fixture-key metadata (prompt/app version,
+conversation_id, turn, run_index) in the extra "evalkit" field, and the replay
+server resolves recordings by that key. Live modes do not send it.
 """
 
 from openai import OpenAI
@@ -47,7 +47,8 @@ def answer(question: str, conversation_id: str = "adhoc", run_index: int = 0,
            user_id: str | None = None) -> dict:
     """Answer one turn of a customer conversation. Returns the reply plus call metadata."""
     messages = build_messages(question, history or [])
-    resp = client().chat.completions.create(
+    resp = modes.complete(
+        client(),
         model=config.MODEL,
         messages=messages,
         extra_body={"evalkit": {

@@ -17,7 +17,7 @@ Replay-mode honesty, carried into the traces: the replay server returns the
 pack's recorded usage and latency alongside each completion. Token counts are
 ESTIMATES and latencies are SIMULATED (see the pack's provenance record); the
 instrumentation records both and labels them in the generation's metadata. In
-ollama/api mode the extra field is absent, usage is the endpoint's real usage,
+a live mode the extra field is absent, usage is the endpoint's real usage,
 and spans measure real wall-clock time. Retrieval is genuine in every mode (the
 index runs locally); only the generation is replayed.
 """
@@ -119,7 +119,8 @@ def answer(question: str, conversation_id: str = "adhoc", run_index: int = 0,
         )
         t0 = time.time_ns()
 
-        resp = client().chat.completions.create(
+        resp = modes.complete(
+            client(),
             model=config.MODEL,
             messages=messages,
             extra_body={"evalkit": {

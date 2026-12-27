@@ -2,10 +2,10 @@
 
 The model is reached through an OpenAI-compatible endpoint chosen by
 EVALKIT_MODE (see evalkit.modes): the evalkit replay server (default), a
-local Ollama server, or any OpenAI-compatible API. Every request carries
-explicit fixture-key metadata (prompt/app version, conversation_id, turn,
-run_index) in the extra "evalkit" field; the replay server resolves
-recordings by that key, and real endpoints simply ignore the extra field.
+Gemini model, a local Ollama server, or any OpenAI-compatible API. In replay
+mode every request carries explicit fixture-key metadata (prompt/app version,
+conversation_id, turn, run_index) in the extra "evalkit" field, and the replay
+server resolves recordings by that key. Live modes do not send it.
 """
 
 from openai import OpenAI
@@ -27,7 +27,8 @@ def client() -> OpenAI:
 
 def answer(question: str, conversation_id: str = "adhoc", run_index: int = 0) -> dict:
     """Answer one customer question. Returns the reply plus call metadata."""
-    resp = client().chat.completions.create(
+    resp = modes.complete(
+        client(),
         model=config.MODEL,
         messages=[
             {"role": "system", "content": system_prompt(config.PROMPT_VERSION)},

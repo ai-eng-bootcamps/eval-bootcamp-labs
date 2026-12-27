@@ -8,7 +8,7 @@ import sys
 import time
 from pathlib import Path
 
-from openai import RateLimitError
+from openai import InternalServerError, RateLimitError
 
 import tools
 from compare_llm import connect, load_choice
@@ -32,16 +32,18 @@ def parse(text):
 
 def ask(client, model, messages):
     """One call to the LLM. Waits when the provider's requests-per-minute limit is hit."""
+    # The client would send a refused request twice more at once and use up the quota.
+    client = client.with_options(max_retries=0)
     waits = 0
     while True:
         try:
             answer = client.chat.completions.create(model=model, messages=messages)
             return answer.choices[0].message.content or ""
-        except RateLimitError as error:
+        except (RateLimitError, InternalServerError) as error:
             if "PerDay" in str(error) or "insufficient_quota" in str(error) or waits == MAX_WAITS:
                 raise  # waiting will not help
             waits += 1
-            print("  requests-per-minute limit reached, waiting 30 seconds", flush=True)
+            print("  limit reached or provider busy, waiting 30 seconds", flush=True)
             time.sleep(30)
 
 

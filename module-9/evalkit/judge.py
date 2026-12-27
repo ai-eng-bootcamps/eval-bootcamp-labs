@@ -24,9 +24,10 @@ Two realizations, selected by EVALKIT_MODE through `get_judge()`:
   THE LOUD CAVEAT: in replay mode a judge's rubric text is inert. Editing your
   rubric changes nothing about the verdict that comes back - you are selecting
   among recorded reference-judge variants (iteration "iter1"/"iter2"/"iter3"),
-  not steering a live model. Iterate your own rubric in ollama or api mode.
+  not steering a live model. Iterate your own rubric in gemini, ollama or api
+  mode.
 
-- **ollama / api: `LiveJudge`** sends your rubric plus the transcript to a real
+- **gemini / ollama / api: `LiveJudge`** sends your rubric plus the transcript to a real
   model over the OpenAI-compatible endpoint and parses the JSON verdict. This
   is where your rubric text actually drives behavior; results are not
   reproducible and are not byte-checked anywhere in this course.
@@ -74,8 +75,8 @@ class LiveJudge:
     """Real-mode judge: sends the rubric + transcript to a live model.
 
     Not used in replay mode and not byte-verified anywhere - real-mode output is
-    qualitative only. Requires the `openai` client and a running Ollama/API
-    endpoint (EVALKIT_MODE=ollama|api).
+    qualitative only. Requires the `openai` client and a live endpoint
+    (EVALKIT_MODE=gemini|ollama|api).
     """
 
     def __init__(self, judge_id: str, rubric: str, model: str):
@@ -93,7 +94,8 @@ class LiveJudge:
         prompt = (f"{self.rubric}\n\nTranscript to grade:\n{transcript}\n\n"
                   'Respond with ONLY a JSON object: '
                   '{"reasoning": "<one sentence>", "verdict": "pass"|"fail"|"unknown"}')
-        resp = self._client.chat.completions.create(
+        resp = modes.complete(
+            self._client,
             model=self.model,
             messages=[{"role": "user", "content": prompt}],
         )
@@ -112,7 +114,7 @@ def get_judge(judge_id: str, iteration: str = "iter3", *,
               rubric: str | None = None, model: str | None = None,
               store: FixtureStore | None = None,
               fixtures_dir: str = "data/fixtures"):
-    """Mode ladder: FixtureJudge in replay, LiveJudge in ollama/api.
+    """Mode ladder: FixtureJudge in replay, LiveJudge in the live modes.
 
     In replay mode the `iteration` selects which recorded reference-judge
     variant answers; `rubric`/`model` are ignored (and that is the loud caveat).
@@ -121,5 +123,5 @@ def get_judge(judge_id: str, iteration: str = "iter3", *,
     if modes.mode() == modes.REPLAY:
         return FixtureJudge(judge_id, iteration, store=store, fixtures_dir=fixtures_dir)
     if rubric is None or model is None:
-        raise RuntimeError("ollama/api mode needs rubric= and model= for a LiveJudge")
+        raise RuntimeError("a live mode needs rubric= and model= for a LiveJudge")
     return LiveJudge(judge_id, rubric, model)

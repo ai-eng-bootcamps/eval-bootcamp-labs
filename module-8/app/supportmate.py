@@ -88,7 +88,8 @@ def _call_model(messages: list[dict], root, model_turn: int, conversation_id: st
         model=config.MODEL, input=messages,
     )
     t0 = time.time_ns()
-    resp = client().chat.completions.create(
+    resp = modes.complete(
+        client(),
         model=config.MODEL,
         messages=messages,
         extra_body={"evalkit": {

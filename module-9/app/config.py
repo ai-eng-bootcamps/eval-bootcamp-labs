@@ -6,9 +6,9 @@ PROMPT_VERSION selects the system prompt. Module 0 uses v1 for both.
 
 MODEL is the family-level model name sent on every request; it is also the
 model component of the replay fixture key. The exact recorded model id lives
-in each fixture pack's provenance record, not in code. In ollama or api mode,
+in each fixture pack's provenance record, not in code. In a live mode,
 override it with the model name your endpoint serves
-(e.g. SUPPORTMATE_MODEL=qwen3:4b).
+(e.g. SUPPORTMATE_MODEL=gemini-3.5-flash-lite).
 """
 
 import os
