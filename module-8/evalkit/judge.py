@@ -41,6 +41,7 @@ from evalkit import modes
 from evalkit.store import FixtureStore
 
 VALID_VERDICTS = ("pass", "fail", "unknown")
+ATTEMPTS = 3  # a live LLM sometimes breaks the JSON; one bad reply must not end a run
 
 
 def _validate(v: dict, where: str) -> dict:
@@ -94,20 +95,22 @@ class LiveJudge:
         prompt = (f"{self.rubric}\n\nTranscript to grade:\n{transcript}\n\n"
                   'Respond with ONLY a JSON object: '
                   '{"reasoning": "<one sentence>", "verdict": "pass"|"fail"|"unknown"}')
-        resp = modes.complete(
-            self._client,
-            model=self.model,
-            messages=[{"role": "user", "content": prompt}],
-        )
-        content = resp.choices[0].message.content or ""
-        # small local models often put a ```json fence or a sentence around the JSON
-        body = content[content.find("{"):content.rfind("}") + 1]
         where = f"{self.judge_id} (live)/{example_id}"
-        try:
-            verdict = json.loads(body)
-        except json.JSONDecodeError as e:
-            raise ValueError(f"{where}: the reply is not a JSON verdict: {content!r}") from e
-        return _validate(verdict, where)
+        for attempt in range(1, ATTEMPTS + 1):
+            resp = modes.complete(
+                self._client,
+                model=self.model,
+                messages=[{"role": "user", "content": prompt}],
+            )
+            content = resp.choices[0].message.content or ""
+            # small local models often put a ```json fence or a sentence around the JSON
+            body = content[content.find("{"):content.rfind("}") + 1]
+            try:
+                return _validate(json.loads(body), where)
+            except ValueError as e:  # not JSON, or JSON without a valid verdict
+                if attempt == ATTEMPTS:
+                    raise ValueError(f"{where}: no valid JSON verdict after {ATTEMPTS} "
+                                     f"tries, last reply: {content!r}") from e
 
 
 def get_judge(judge_id: str, iteration: str = "iter3", *,
